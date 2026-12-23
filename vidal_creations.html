@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIDAL CREATIONS</title>
+
+    <!-- Polices Google Fonts : Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        surface: '#1b1a18',
+                        gold: '#c89b3c',
+                        goldHover: '#b58328',
+                        ivory: '#faf8f5'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        #lightbox {
+            transition: opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-ivory font-sans antialiased selection:bg-gold selection:text-charcoal min-h-screen flex flex-col">
+
+    <!-- =========================================================
+         1. EN-TÊTE MINIMALISTE
+         ========================================================= -->
+    <header class="w-full border-b border-gold/15 bg-charcoal/95 backdrop-blur-sm sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-center sm:justify-between">
+            <a href="#" class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full bg-ivory p-1 flex items-center justify-center border border-gold/40 overflow-hidden shrink-0">
+                    <!-- Emplacement pour votre logo.png (avec SVG de secours) -->
+                    <img src="logo.png" alt="VIDAL CREATIONS" class="w-full h-full object-contain"
+                         onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');">
+                    <svg id="logo-fallback" class="hidden w-9 h-9 text-charcoal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="D V">
+                        <!-- Ailes -->
+                        <path d="M26 24C14 38 14 62 34 74C24 62 24 42 32 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M74 24C86 38 86 62 66 74C76 62 76 42 68 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Bouclier -->
+                        <path d="M31 36L50 28L69 36V52C69 64 59 73 50 77C41 73 31 64 31 52V36Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                        <!-- Épée -->
+                        <path d="M50 10V88M41 26H59" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Initiales D V -->
+                        <text x="36" y="57" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="currentColor">D</text>
+                        <text x="54" y="57" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="currentColor">V</text>
+                    </svg>
+                </div>
+                <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-ivory">VIDAL CREATIONS</span>
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-6 text-sm text-ivory/80">
+                <a href="#" class="hover:text-gold transition-colors">Accueil</a>
+                <a href="#qui-je-suis" class="hover:text-gold transition-colors">Qui je suis ?</a>
+                <a href="#modeles" class="hover:text-gold transition-colors">Les modèles</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- =========================================================
+             2. SECTION GALERIE
+             ========================================================= -->
+        <section id="galerie" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-14">
+            <div class="bg-surface border border-gold/20 rounded-2xl p-3 sm:p-5 shadow-2xl">
+                <button type="button" onclick="openLightbox('mediators.jpg', 'mediators.jpg')" aria-label="Agrandir mediators.jpg"
+                        class="group block w-full overflow-hidden rounded-xl focus:outline-none focus:ring-2 focus:ring-gold">
+                    <img src="mediators.jpg"
+                         alt="mediators.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x800/1b1a18/c89b3c?text=mediators.jpg';"
+                         class="w-full h-auto max-h-[70vh] object-cover transition-transform duration-300 group-hover:scale-[1.015]">
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. SECTION PRÉSENTATION
+             ========================================================= -->
+        <section id="presentation" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <div class="bg-surface border border-gold/15 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-gold tracking-wide">
+                    Bienvenue
+                </h1>
+                <h2 class="font-serif text-xl sm:text-2xl text-ivory">
+                    Médiators Artisanaux
+                </h2>
+                <p class="text-ivory/85 leading-relaxed text-base sm:text-lg">
+                    faits à la mains pour un son naturellement vivant!
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. SECTION QUI JE SUIS
+             ========================================================= -->
+        <section id="qui-je-suis" class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+            <div class="bg-surface border border-gold/15 rounded-2xl p-6 sm:p-10 md:p-12 space-y-6">
+                <div class="text-center space-y-2 border-b border-gold/15 pb-6">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gold tracking-wide">
+                        Dominique Vidal
+                    </h2>
+                    <h3 class="font-serif text-lg sm:text-xl text-ivory/90">
+                        Qui je suis ?
+                    </h3>
+                </div>
+
+                <div class="space-y-5 text-ivory/85 leading-relaxed text-base sm:text-lg font-light">
+                    <p>Et bien je suis un homme du début des ânées 80' génération club'do pour ceux qui connaissent.</p>
+
+                    <p>Dans la vie active depuis mes 16 ans, J'ai appris les valeurs de l’artisanat et du travail bien fait en me formant à la chaudronnerie avec les compagnons du devoirs à Colomiers en 1997-98 (CAP et BEP)</p>
+
+                    <p>Puis l'artisanat de précision d'art et de loisir en me formant à la coutellerie à Thiers au sein de l'entreprise COGNET( Doukdouk) et du CFAI de Thiers. en 2001-2003 (CAP instrument coupant et chirurgie)</p>
+
+                    <p>Dans l'administration depuis 2005, je fabrique des médiators depuis 2016 qui ont eut de très bons retours. Satisfait et sûr des produits que je propose après une quasiment une décennie de test, j'ai fini par ouvrir officiellement une auto entreprise en octobre 2025.</p>
+
+                    <p>Chanteur et passionné de musique je me suis rapproché de la guitare pour laquelle j'ai développé plusieurs modèles de médiators au fil des demandes de collègues et de clients.</p>
+
+                    <p>Dans un premiers temps j'ai travaillé l'écaille de tortue ancienne dans le respect de la législation et le bois de cerf .</p>
+
+                    <p>L'écaille, un matériau certes extraordinaire mais très compliqué à trouver et désormais égalé en confort et surpassé en résistance à l'usure.</p>
+
+                    <p>A force de recherche sur les matériaux les plus efficaces, polissables, agréables et résistant à l'usure, j'ai fini par choisir l'ULTEM "Ambre de synthèse" qui est à ce jour le meilleur compromis de tout ce que j'ai pu essayer.</p>
+
+                    <p>Ainsi je vous propose de découvrir essentiellement les deux modèles sur lesquels je me suis arrêtés</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. SECTION LES MODÈLES
+             ========================================================= -->
+        <section id="modeles" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gold tracking-wide text-center mb-8">
+                Les modèles
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <div class="bg-surface border border-gold/20 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                    <button type="button" onclick="openLightbox('modele1.jpg', 'modele1.jpg')" aria-label="Agrandir modele1.jpg"
+                            class="group block w-full overflow-hidden rounded-xl focus:outline-none focus:ring-2 focus:ring-gold">
+                        <img src="modele1.jpg"
+                             alt="modele1.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/1b1a18/c89b3c?text=modele1.jpg';"
+                             class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                    </button>
+                </div>
+
+                <div class="bg-surface border border-gold/20 rounded-2xl p-3 sm:p-4 shadow-2xl">
+                    <button type="button" onclick="openLightbox('modele2.jpg', 'modele2.jpg')" aria-label="Agrandir modele2.jpg"
+                            class="group block w-full overflow-hidden rounded-xl focus:outline-none focus:ring-2 focus:ring-gold">
+                        <img src="modele2.jpg"
+                             alt="modele2.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/1b1a18/c89b3c?text=modele2.jpg';"
+                             class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. SECTION CONTACT
+             ========================================================= -->
+        <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16 sm:pb-24">
+            <div class="bg-surface border border-gold/20 rounded-2xl p-6 sm:p-10 flex flex-col items-center gap-6">
+                <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-sm">
+                    <a href="mailto:dominique_vidal@hotmail.com"
+                       class="p-4 rounded-xl bg-charcoal border border-gold/15 hover:border-gold/50 transition-colors break-all text-ivory/90 hover:text-gold">
+                        dominique_vidal@hotmail.com
+                    </a>
+
+                    <a href="tel:+33681744313"
+                       class="p-4 rounded-xl bg-charcoal border border-gold/15 hover:border-gold/50 transition-colors text-ivory/90 hover:text-gold flex items-center justify-center">
+                        06 81 74 43 13
+                    </a>
+
+                    <a href="https://www.facebook.com/dominiquevidalmediator" target="_blank" rel="noopener noreferrer"
+                       class="p-4 rounded-xl bg-charcoal border border-gold/15 hover:border-gold/50 transition-colors break-all text-ivory/90 hover:text-gold flex items-center justify-center">
+                        facebook.com/dominiquevidalmediator
+                    </a>
+                </div>
+
+                <a href="mailto:dominique_vidal@hotmail.com"
+                   class="px-8 py-3 rounded-full bg-gold text-charcoal font-semibold hover:bg-goldHover transition-colors text-sm sm:text-base">
+                    dominique_vidal@hotmail.com
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         5. PIED DE PAGE MINIMAL
+         ========================================================= -->
+    <footer class="border-t border-gold/15 py-8 px-4 text-center">
+        <p class="text-xs sm:text-sm text-ivory/60">
+            © 2026 VIDAL CREATIONS - vidalcreation.fr
+        </p>
+    </footer>
+
+    <!-- =========================================================
+         LIGHTBOX (ZOOM AU CLIC SUR LES PHOTOS)
+         ========================================================= -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Zoom">
+        <button id="lightbox-close" type="button" aria-label="Fermer"
+                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-surface border border-gold/40 text-ivory hover:text-gold flex items-center justify-center text-2xl transition-colors">
+            &times;
+        </button>
+        <img id="lightbox-img"
+             src="mediators.jpg"
+             alt="mediators.jpg"
+             onerror="this.onerror=null; this.src='https://placehold.co/1200x800/1b1a18/c89b3c?text=Image';"
+             class="max-h-[85vh] max-w-full w-auto rounded-xl border border-gold/30 shadow-2xl">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        function openLightbox(src, altText) {
+            lightboxImg.onerror = function () {
+                this.onerror = null;
+                this.src = 'https://placehold.co/1200x800/1b1a18/c89b3c?text=' + encodeURIComponent(altText || 'Image');
+            };
+            lightboxImg.src = src;
+            lightboxImg.alt = altText || '';
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+    </script>
+</body>
+</html>
